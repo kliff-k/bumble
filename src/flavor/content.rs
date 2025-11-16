@@ -1,0 +1,52 @@
+use rand::prelude::IndexedRandom;
+
+pub static FLAVORS: &[&str] = &[
+    "Vanilla Bean",
+    "Chocolate Fudge",
+    "Strawberry Swirl",
+    "Mint Chocolate Chip",
+    "Cookies and Cream",
+    "Salted Caramel",
+    "Pistachio",
+    "Mango Tango",
+    "Lemon Zest",
+    "Blueberry Cheesecake",
+    "Hazelnut Praline",
+    "Matcha Green Tea",
+    "Coconut Bliss",
+    "Peanut Butter Cup",
+    "Raspberry Ripple",
+    "Tiramisu Delight",
+    "Caramel Macchiato",
+    "Cherry Garcia",
+    "Birthday Cake Batter",
+    "Rocky Road",
+    "Cotton Candy",
+    "Black Sesame",
+    "Honey Lavender",
+    "Pumpkin Spice",
+    "Apple Pie À La Mode",
+    "Banana Split",
+    "Maple Walnut",
+    "S'mores",
+    "Brownie Batter",
+    "Mocha Almond Crunch",
+    "Key Lime Pie",
+    "Orange Creamsicle",
+    "Red Velvet",
+    "White Chocolate Raspberry",
+    "Espresso Crunch",
+    "Butter Pecan",
+    "Churro Cinnamon",
+    "Blackberry Sorbet",
+    "Passionfruit Sorbet",
+    "Blood Orange",
+    "Dulce de Leche",
+    "Almond Joyful",
+    "Lemon Poppyseed",
+];
+
+pub fn random_flavor() -> &'static str {
+    let mut rng = rand::rng();
+    FLAVORS.choose(&mut rng).copied().unwrap_or("")
+}
